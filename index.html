@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPS UMY 2026/2027 — Electrical Power Studies | Clean Energy, Brighter Future</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            epsRed: '#DC2626',
+            epsBright: '#EF4444',
+            epsNavy: '#0B0F19',
+            epsDark: '#111827',
+            epsCard: '#161E31',
+            epsCyan: '#06B6D4',
+            epsAmber: '#F59E0B',
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          boxShadow: {
+            'eps-glow': '0 0 32px rgba(220, 38, 38, 0.38)',
+            'eps-card': '0 16px 36px -12px rgba(11, 15, 25, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .bg-circuit-grid {
+      background-size: 42px 42px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+    .bg-circuit-grid-light {
+      background-size: 42px 42px;
+      background-image:
+        linear-gradient(to right, rgba(11, 15, 25, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 15, 25, 0.04) 1px, transparent 1px);
+    }
+    /* Indikator visual elemen yang bisa diedit saat Mode Edit aktif */
+    body.edit-mode-active [data-editable] {
+      outline: 2px dashed rgba(245, 158, 11, 0.85);
+      outline-offset: 4px;
+      border-radius: 6px;
+      cursor: text;
+      transition: outline-color 0.2s, background-color 0.2s;
+    }
+    body.edit-mode-active [data-editable]:hover,
+    body.edit-mode-active [data-editable]:focus {
+      outline: 2px solid #F59E0B;
+      background-color: rgba(245, 158, 11, 0.12);
+    }
+    body.edit-mode-active .edit-only {
+      display: inline-flex !important;
+    }
+    body.edit-mode-active .edit-only-block {
+      display: block !important;
+    }
+    body.edit-mode-active .edit-only-flex {
+      display: flex !important;
+    }
+    .edit-only, .edit-only-block, .edit-only-flex {
+      display: none;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0B0F19; }
+    ::-webkit-scrollbar-thumb { background: #DC2626; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-epsDark font-sans antialiased selection:bg-epsRed selection:text-white overflow-x-hidden">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        <!-- Logo SVG Custom EPS -->
+        <a href="#beranda" class="flex items-center gap-3 group focus:outline-none flex-shrink-0">
+          <svg class="h-10 sm:h-12 w-auto transition-transform duration-300 group-hover:scale-[1.02]" viewBox="0 0 385 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo EPS Electrical Power Studies">
+            <rect x="4" y="6" width="108" height="108" rx="8" fill="#DC2626"/>
+            <line x1="90" y1="6" x2="72" y2="33" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round"/>
+            <line x1="42" y1="87" x2="24" y2="114" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round"/>
+            <circle cx="66" cy="48" r="24" stroke="#FFFFFF" stroke-width="7.5"/>
+            <polygon points="73,37 60,47 73,56" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round" fill="none"/>
+            <circle cx="48" cy="73" r="24" stroke="#FFFFFF" stroke-width="7.5"/>
+            <path d="M46 74 L38 66 M46 74 L55 72 M46 74 L43 84" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+            <rect x="132" y="10" width="66" height="15" rx="2" fill="#0B0F19"/>
+            <rect x="132" y="37" width="66" height="15" rx="2" fill="#0B0F19"/>
+            <rect x="132" y="64" width="66" height="15" rx="2" fill="#0B0F19"/>
+            <path d="M214 10 H256 C276 10 288 21 288 38 C288 55 276 66 256 66 H232 V79 H214 V10 Z M232 25 V51 H253 C263 51 269 46 269 38 C269 30 263 25 253 25 H232 Z" fill="#0B0F19"/>
+            <path d="M337 9 C354 9 367 14 375 23 L362 34 C356 27 348 24 338 24 C328 24 322 28 322 33 C322 39 329 41 343 44 C363 48 377 54 377 70 C377 86 362 96 339 96 C319 96 304 89 296 78 L309 67 C316 75 326 80 339 80 C350 80 358 76 358 70 C358 64 351 61 336 58 C316 54 303 48 303 33 C303 18 317 9 337 9 Z" fill="#0B0F19"/>
+            <text x="132" y="109" fill="#DC2626" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="16.2" letter-spacing="0.9">ELECTRICAL POWER STUDIES</text>
+          </svg>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden xl:flex items-center gap-5 text-sm font-semibold text-slate-700">
+          <a href="#beranda" class="hover:text-epsRed transition-colors">Beranda</a>
+          <a href="#visi-misi" class="hover:text-epsRed transition-colors">Visi &amp; Misi</a>
+          <a href="#struktur" class="hover:text-epsRed transition-colors">Pengurus</a>
+          <a href="#proker" class="hover:text-epsRed transition-colors">Proker &amp; Riset</a>
+          <a href="#galeri" class="hover:text-epsRed transition-colors">Galeri Kegiatan</a>
+          <a href="#timeline" class="hover:text-epsRed transition-colors">Timeline</a>
+          <a href="#festival" class="hover:text-epsRed transition-colors">Festival</a>
+        </nav>
+
+        <!-- Action Buttons: Mode Edit Toggle & Mobile Menu -->
+        <div class="flex items-center gap-2.5">
+          <button id="toggleEditModeBtn" onclick="handleToggleEditMode()" class="inline-flex items-center gap-2 bg-epsNavy hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 sm:px-4 sm:py-2.5 rounded-xl border border-slate-700 shadow-sm transition-all cursor-pointer">
+            <span id="editModeIcon">✏️</span>
+            <span id="editModeLabel">Mode Edit</span>
+          </button>
+
+          <button onclick="openGalleryUploadModal()" class="hidden sm:inline-flex items-center gap-1.5 bg-epsRed hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl shadow-eps-glow transition-all cursor-pointer">
+            <span>📸</span>
+            <span>+ Foto Kegiatan</span>
+          </button>
+
+          <button id="mobileMenuBtn" aria-label="Buka Navigasi" class="xl:hidden p-2.5 rounded-xl border border-slate-200 text-epsDark hover:bg-slate-100 transition-colors cursor-pointer">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+      <a href="#beranda" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-red-50 hover:text-epsRed">Beranda</a>
+      <a href="#visi-misi" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-red-50 hover:text-epsRed">Visi &amp; Misi</a>
+      <a href="#struktur" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-red-50 hover:text-epsRed">Struktur &amp; Pengurus</a>
+      <a href="#proker" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-red-50 hover:text-epsRed">Program Kerja &amp; Alur Riset</a>
+      <a href="#galeri" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-red-50 hover:text-epsRed">Galeri Kegiatan</a>
+      <a href="#timeline" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-red-50 hover:text-epsRed">Timeline 2026/2027</a>
+      <a href="#festival" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-red-50 hover:text-epsRed">Festival Elektro</a>
+      <button onclick="openGalleryUploadModal()" class="w-full mt-2 flex items-center justify-center gap-2 bg-epsRed text-white font-bold py-3 rounded-xl">
+        <span>📸 + Tambah Foto Kegiatan</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="beranda" class="relative bg-epsNavy text-white bg-circuit-grid overflow-hidden pt-12 pb-20 lg:pt-16 lg:pb-24">
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-epsRed/25 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-[28rem] h-[28rem] bg-epsCyan/15 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Kolom Kiri: Identitas Editable -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-epsBright animate-ping"></span>
+            <span id="hero-period" data-editable="hero.period" class="font-mono text-xs sm:text-sm font-semibold tracking-wider text-slate-200 uppercase">
+              PERIODE 2026 / 2027 • TEKNIK ELEKTRO UMY
+            </span>
+          </div>
+
+          <h1 id="hero-title" data-editable="hero.title" class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
+            ELECTRICAL POWER STUDIES (EPS)
+          </h1>
+
+          <div class="inline-block bg-gradient-to-r from-epsRed to-red-600 px-4 py-1.5 rounded-lg shadow-lg">
+            <p id="hero-tagline" data-editable="hero.tagline" class="font-mono text-sm sm:text-lg font-bold tracking-widest uppercase text-white">
+              “CLEAN ENERGY, BRIGHTER FUTURE”
+            </p>
+          </div>
+
+          <p id="hero-description" data-editable="hero.description" class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Wadah resmi pengembangan keilmuan mahasiswa Teknik Elektro Universitas Muhammadiyah Yogyakarta (UMY) untuk berinovasi, meriset sistem ketenagalistrikan dan energi terbarukan, serta melahirkan karya teknologi bernilai Hak Cipta (HAKI) yang berdampak nyata.
+          </p>
+
+          <!-- Tombol Aksi -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#galeri" class="inline-flex items-center gap-2 bg-epsRed hover:bg-red-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-eps-glow transition-all">
+              <span>📸 Lihat Dokumentasi Kegiatan</span>
+            </a>
+            <a href="#alur-riset" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold px-6 py-3.5 rounded-xl backdrop-blur-sm transition-all">
+              <span>⚡ Alur Riset &amp; Hak Cipta</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Foto Banner Kegiatan + Telemetri 3-Fasa -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Kartu Foto Banner Utama (Bisa Diganti Langsung) -->
+          <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-epsCard shadow-2xl group">
+            <img id="hero-banner-img" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80" alt="Kegiatan Riset Teknik Elektro EPS UMY" class="w-full h-56 sm:h-64 object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-epsNavy via-epsNavy/30 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-2">
+              <div>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-epsRed text-white font-bold uppercase">HIGHLIGHT KEGIATAN</span>
+                <p id="hero-banner-caption" data-editable="hero.bannerCaption" class="text-sm font-bold text-white mt-1">
+                  Laboratorium Ketenagalistrikan &amp; Riset Energi Terbarukan UMY
+                </p>
+              </div>
+              <button onclick="triggerImageUpload('hero.bannerImage', 'hero-banner-img')" class="edit-only items-center gap-1.5 bg-epsAmber hover:bg-amber-500 text-epsNavy font-bold text-xs px-3 py-2 rounded-xl shadow-lg cursor-pointer flex-shrink-0">
+                <span>📷 Ganti Foto</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Simulasi Gelombang Daya 3-Fasa Interaktif -->
+          <div class="bg-epsCard/95 border border-white/15 rounded-2xl p-4 sm:p-5 shadow-xl backdrop-blur-md">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="font-mono text-[11px] font-semibold text-slate-300 uppercase">3-PHASE POWER GRID SIMULATOR</span>
+              </div>
+              <span id="voltageReadout" class="font-mono text-xs text-epsCyan font-bold">50.0 Hz • 20.0 kV</span>
+            </div>
+            <div class="w-full h-24 rounded-xl bg-epsNavy border border-white/10 p-2">
+              <canvas id="powerWaveCanvas" class="w-full h-full block"></canvas>
+            </div>
+            <div class="mt-3 grid grid-cols-2 gap-3 text-[11px] font-mono text-slate-300">
+              <div class="flex items-center gap-2">
+                <label for="loadSlider">Beban:</label>
+                <input id="loadSlider" type="range" min="30" max="100" value="80" class="w-full accent-epsRed cursor-pointer h-1.5 bg-slate-700 rounded-lg" />
+                <span id="loadPercent" class="text-white font-bold">80%</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="freqSlider">Frek:</label>
+                <input id="freqSlider" type="range" min="30" max="80" value="50" class="w-full accent-epsCyan cursor-pointer h-1.5 bg-slate-700 rounded-lg" />
+                <span id="freqValue" class="text-epsCyan font-bold">50Hz</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VISI & MISI SECTION ==================== -->
+  <section id="visi-misi" class="py-20 bg-white bg-circuit-grid-light border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-epsRed bg-red-50 border border-red-200 px-3.5 py-1.5 rounded-full">
+            ARAH GERAK ORGANISASI
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-epsDark mt-4">
+            Visi &amp; Misi EPS UMY
+          </h2>
+        </div>
+        <button onclick="addMissionItem()" class="edit-only items-center gap-2 bg-epsAmber hover:bg-amber-500 text-epsNavy font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow cursor-pointer">
+          <span>+ Tambah Poin Misi</span>
+        </button>
+      </div>
+
+      <!-- Card VISI -->
+      <div class="relative rounded-3xl bg-gradient-to-br from-epsNavy via-epsCard to-epsNavy text-white p-8 sm:p-10 shadow-2xl mb-10 overflow-hidden border border-slate-800">
+        <div class="absolute top-0 right-0 w-72 h-72 bg-epsRed/20 rounded-full blur-3xl -mr-20 -mt-20"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center gap-6">
+          <div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-epsRed flex items-center justify-center shadow-eps-glow">
+            <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div class="flex-1">
+            <span class="font-mono text-xs font-bold tracking-widest uppercase text-epsAmber">VISI UTAMA 2026/2027</span>
+            <blockquote id="vision-text" data-editable="vision" class="font-display text-xl sm:text-2xl lg:text-3xl font-bold leading-snug mt-2 text-white">
+              “Menjadi wadah mahasiswa Teknik Elektro UMY untuk berkembang, berinovasi, dan berkontribusi dalam bidang ketenagalistrikan dan energi terbarukan.”
+            </blockquote>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Dinamis Misi -->
+      <div id="missionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== STRUKTUR ORGANISASI & PENGURUS (EDITABLE + FOTO) ==================== -->
+  <section id="struktur" class="py-20 bg-slate-100/90 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-epsRed bg-white border border-slate-200 px-3.5 py-1.5 rounded-full">
+            ORGANIZATIONAL STRUCTURE &amp; TEAM
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-epsDark mt-4">
+            Struktur &amp; Pengurus EPS 2026/2027
+          </h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">
+            Klik kartu pengurus untuk melihat profil, atau aktifkan <strong>Mode Edit</strong> untuk mengubah nama, NIM/angkatan, dan mengunggah foto profil pengurus.
+          </p>
+        </div>
+        <button onclick="openMemberModal()" class="edit-only items-center gap-2 bg-epsAmber hover:bg-amber-500 text-epsNavy font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow cursor-pointer">
+          <span>+ Tambah Pengurus / Staff</span>
+        </button>
+      </div>
+
+      <!-- Grid Kartu Pengurus Inti & Divisi -->
+      <div id="membersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10"></div>
+
+      <!-- Rencana Ekspansi Skala Universitas -->
+      <div class="rounded-3xl bg-white border-2 border-epsRed/30 p-6 sm:p-8 shadow-eps-card">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-epsRed text-white font-mono text-[11px] font-bold">
+              VISI EKSPANSI SKALA UNIVERSITAS
+            </span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-epsDark mt-3">
+              Rencana Penambahan Divisi Baru
+            </h3>
+            <p id="expansion-desc" data-editable="expansionDesc" class="text-sm sm:text-base text-slate-600 mt-1.5 leading-relaxed">
+              Jika proker berhasil dan project diakui, akan ada penambahan divisi untuk membuka EPS menjadi organisasi skala universitas:
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-shrink-0">
+            <div class="bg-red-50 border border-red-200 rounded-2xl px-6 py-4 text-center">
+              <p class="font-mono text-[11px] text-epsRed font-bold">DIVISI BARU 01</p>
+              <p class="font-display text-lg font-bold text-epsDark mt-0.5">UNIT BUSINESS</p>
+            </div>
+            <div class="bg-red-50 border border-red-200 rounded-2xl px-6 py-4 text-center">
+              <p class="font-mono text-[11px] text-epsRed font-bold">DIVISI BARU 02</p>
+              <p class="font-display text-lg font-bold text-epsDark mt-0.5">UNIT FOUNDATION</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROGRAM KERJA & PROYEK RISET ==================== -->
+  <section id="proker" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-epsRed bg-red-50 border border-red-200 px-3.5 py-1.5 rounded-full">
+            WORK PROGRAMS &amp; RESEARCH
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-epsDark mt-4">
+            Program Kerja Divisi &amp; Project Hak Cipta
+          </h2>
+        </div>
+        <button onclick="openProkerModal()" class="edit-only items-center gap-2 bg-epsAmber hover:bg-amber-500 text-epsNavy font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow cursor-pointer">
+          <span>+ Tambah Program Kerja</span>
+        </button>
+      </div>
+
+      <!-- Grid Dinamis Program Kerja (Dilengkapi Slot Foto Dokumentasi) -->
+      <div id="prokerGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- ==================== ALUR MISI 5 TAHAP & IMPACT LOOP ==================== -->
+  <section id="alur-riset" class="py-20 bg-epsNavy text-white bg-circuit-grid relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-epsAmber bg-amber-500/15 border border-amber-400/30 px-3.5 py-1.5 rounded-full">
+          ALUR MISI &amp; HILIRISASI RISET
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-4">
+          5 Tahap Alur Misi &amp; Siklus Royalti Beasiswa
+        </h2>
+        <p class="text-slate-300 mt-3 text-sm sm:text-base">
+          Klik setiap langkah untuk melihat detail perjalanan riset mahasiswa Elektro menuju Hak Cipta dan Foundation Beasiswa.
+        </p>
+      </div>
+
+      <!-- 5 Tahap Alur Misi -->
+      <div class="bg-epsCard/95 border border-white/15 rounded-3xl p-6 sm:p-8 mb-10 shadow-2xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <button onclick="setMissionStep(1)" id="step-btn-1" class="mission-step-btn text-left p-5 rounded-2xl bg-epsRed border-2 border-red-400 shadow-eps-glow transition-all cursor-pointer">
+            <span class="font-mono text-xs font-bold text-red-100">TAHAP 01</span>
+            <h4 class="font-display text-base font-bold text-white mt-1">Proposal dari Brainstorming / Anggota</h4>
+          </button>
+          <button onclick="setMissionStep(2)" id="step-btn-2" class="mission-step-btn text-left p-5 rounded-2xl bg-white/5 border-2 border-white/10 hover:border-epsRed/60 transition-all cursor-pointer">
+            <span class="font-mono text-xs font-bold text-epsAmber">TAHAP 02</span>
+            <h4 class="font-display text-base font-bold text-white mt-1">Presentasi / Anggota</h4>
+          </button>
+          <button onclick="setMissionStep(3)" id="step-btn-3" class="mission-step-btn text-left p-5 rounded-2xl bg-white/5 border-2 border-white/10 hover:border-epsRed/60 transition-all cursor-pointer">
+            <span class="font-mono text-xs font-bold text-epsAmber">TAHAP 03</span>
+            <h4 class="font-display text-base font-bold text-white mt-1">Pembentukan Tim</h4>
+          </button>
+          <button onclick="setMissionStep(4)" id="step-btn-4" class="mission-step-btn text-left p-5 rounded-2xl bg-white/5 border-2 border-white/10 hover:border-epsRed/60 transition-all cursor-pointer">
+            <span class="font-mono text-xs font-bold text-epsAmber">TAHAP 04</span>
+            <h4 class="font-display text-base font-bold text-white mt-1">Pengajuan Dana Hibah Institusi</h4>
+          </button>
+          <button onclick="setMissionStep(5)" id="step-btn-5" class="mission-step-btn text-left p-5 rounded-2xl bg-white/5 border-2 border-white/10 hover:border-epsRed/60 transition-all cursor-pointer">
+            <span class="font-mono text-xs font-bold text-epsAmber">TAHAP 05</span>
+            <h4 class="font-display text-base font-bold text-white mt-1">Keberhasilan Project &amp; Dampak</h4>
+          </button>
+        </div>
+
+        <div class="mt-6 p-5 rounded-2xl bg-epsNavy border border-white/10">
+          <span id="stepDetailBadge" class="font-mono text-xs font-bold text-epsAmber uppercase">DETAIL TAHAP 01 / 05</span>
+          <h4 id="stepDetailTitle" class="font-display text-lg sm:text-xl font-bold text-white mt-1">Proposal dari Brainstorming / Anggota</h4>
+          <p id="stepDetailText" class="text-slate-300 text-sm mt-1.5 leading-relaxed">
+            Setiap anggota EPS menggali permasalahan nyata di bidang ketenagalistrikan dan energi terbarukan, lalu menuangkannya menjadi proposal ide awal yang terstruktur.
+          </p>
+        </div>
+      </div>
+
+      <!-- Impact Loop: Hasil Riset -> Hak Cipta -> Royalti -> Beasiswa -->
+      <div class="rounded-3xl bg-gradient-to-r from-epsRed/25 via-epsCard to-epsRed/25 border-2 border-epsRed/50 p-7 sm:p-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="bg-epsNavy border border-white/15 rounded-2xl p-5 text-center">
+            <span class="font-mono text-xs text-epsCyan font-bold">01 • OUTPUT RISET</span>
+            <h4 class="font-display text-lg font-bold text-white mt-1">HASIL RISET KELOMPOK</h4>
+          </div>
+          <div class="bg-epsNavy border border-epsRed/60 rounded-2xl p-5 text-center">
+            <span class="font-mono text-xs text-epsAmber font-bold">02 • LEGALITAS HAKI</span>
+            <h4 class="font-display text-lg font-bold text-white mt-1">HAK CIPTA</h4>
+          </div>
+          <div class="bg-epsNavy border border-epsRed/60 rounded-2xl p-5 text-center">
+            <span class="font-mono text-xs text-epsAmber font-bold">03 • KAS ORGANISASI</span>
+            <h4 class="font-display text-lg font-bold text-white mt-1">ROYALTI</h4>
+          </div>
+          <div class="bg-gradient-to-br from-epsRed to-red-800 border border-red-400 rounded-2xl p-5 text-center shadow-eps-glow">
+            <span class="font-mono text-xs text-red-100 font-bold">04 • FOUNDATION BARU</span>
+            <h4 class="font-display text-lg font-bold text-white mt-1">BEASISWA ELEKTRO</h4>
+          </div>
+        </div>
+        <p id="royalty-desc" data-editable="royaltyDesc" class="text-center text-sm sm:text-base text-slate-200 max-w-4xl mx-auto leading-relaxed">
+          Hasil riset dijadikan Hak Cipta yang memiliki hak royalti yang kemudian menjadi dana kas EPS. Jika ini berhasil dan dana kas EPS terkumpul cukup banyak, akan muncul divisi baru untuk Foundation Beasiswa bagi calon mahasiswa elektro potensial / kurang mampu.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GALERI FOTO KEGIATAN & DOKUMENTASI (UPLOAD LANGSUNG) ==================== -->
+  <section id="galeri" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-epsRed bg-red-50 border border-red-200 px-3.5 py-1.5 rounded-full">
+            DOKUMENTASI &amp; GALERI KEGIATAN
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-epsDark mt-4">
+            Galeri Kegiatan EPS UMY
+          </h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">
+            Dokumentasi aktivitas riset, presentasi karya, rapat koordinasi, dan pameran inovasi mahasiswa Teknik Elektro UMY.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="openGalleryUploadModal()" class="inline-flex items-center gap-2 bg-epsRed hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-eps-glow transition-all cursor-pointer">
+            <span>📸 + Tambah Foto Kegiatan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Kategori Galeri -->
+      <div id="galleryFilters" class="flex flex-wrap gap-2 mb-8">
+        <button onclick="setGalleryFilter('Semua')" class="gal-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-epsDark text-white cursor-pointer" data-cat="Semua">Semua</button>
+        <button onclick="setGalleryFilter('Riset & Lab')" class="gal-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer" data-cat="Riset & Lab">Riset &amp; Lab</button>
+        <button onclick="setGalleryFilter('Presentation & Showcase')" class="gal-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer" data-cat="Presentation & Showcase">Presentation &amp; Showcase</button>
+        <button onclick="setGalleryFilter('Festival Elektro')" class="gal-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer" data-cat="Festival Elektro">Festival Elektro</button>
+        <button onclick="setGalleryFilter('Rapat & Kolaborasi')" class="gal-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer" data-cat="Rapat & Kolaborasi">Rapat &amp; Kolaborasi</button>
+      </div>
+
+      <!-- Grid Foto Kegiatan -->
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TIMELINE ROADMAP PROGRAM KERJA (NOV - MEI) ==================== -->
+  <section id="timeline" class="py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-epsRed bg-red-50 border border-red-200 px-3.5 py-1.5 rounded-full">
+            TIMELINE ROADMAP • NOV – MEI
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-epsDark mt-4">
+            Linimasa Kegiatan EPS 2026/2027
+          </h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">
+            Pantau progres setiap tahapan dari Pertemuan Pertama hingga Festival Elektro.
+          </p>
+        </div>
+        <button onclick="openTimelineModal()" class="edit-only items-center gap-2 bg-epsAmber hover:bg-amber-500 text-epsNavy font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow cursor-pointer">
+          <span>+ Tambah Agenda Timeline</span>
+        </button>
+      </div>
+
+      <!-- Grid Dinamis Timeline -->
+      <div id="timelineGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- ==================== FESTIVAL ELEKTRO (EVENT ORGANIZER SECTION) ==================== -->
+  <section id="festival" class="py-20 bg-epsNavy text-white bg-circuit-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-epsAmber bg-amber-500/15 border border-amber-400/30 px-3.5 py-1.5 rounded-full">
+            PROGRAM KERJA GENERAL • MEI 2027
+          </span>
+          <h2 id="festival-title" data-editable="festival.title" class="font-display text-3xl sm:text-5xl font-bold text-white">
+            FESTIVAL ELEKTRO
+          </h2>
+          <p id="festival-subtitle" data-editable="festival.subtitle" class="text-lg font-semibold text-epsBright">
+            Pameran Project-Project EPS dan Festival Musik
+          </p>
+          <p id="festival-note" data-editable="festival.note" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Terbentuk menjadi Event Organizer (EO) internal yang memiliki tugas masing-masing (Perkab, Sponsorship, Acara, Publikasi, dll.). Nama resmi event akan didiskusikan bersama seluruh anggota EPS UMY.
+          </p>
+
+          <!-- Daftar Divisi EO Kepanitiaan (Editable) -->
+          <div class="pt-2">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs font-bold uppercase text-slate-400">DIVISI KEPANITIAAN EVENT ORGANIZER:</span>
+              <button onclick="addEoRole()" class="edit-only items-center gap-1 bg-epsAmber text-epsNavy font-bold text-xs px-3 py-1.5 rounded-lg cursor-pointer">
+                + Tambah Divisi EO
+              </button>
+            </div>
+            <div id="eoRolesList" class="flex flex-wrap gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Foto Banner Festival Elektro (Bisa Diganti Langsung) -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl overflow-hidden border border-white/15 bg-epsCard shadow-2xl">
+            <img id="festival-banner-img" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80" alt="Exhibition & Festival Elektro EPS UMY" class="w-full h-72 sm:h-80 object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-epsNavy via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between gap-3">
+              <div>
+                <span class="font-mono text-xs font-bold text-epsAmber">EXHIBITION + MUSIC FESTIVAL</span>
+                <p id="festival-caption" data-editable="festival.caption" class="text-sm font-bold text-white">
+                  Pameran Inovasi Ketenagalistrikan &amp; Panggung Musik Mahasiswa
+                </p>
+              </div>
+              <button onclick="triggerImageUpload('festival.bannerImage', 'festival-banner-img')" class="edit-only items-center gap-1.5 bg-epsAmber hover:bg-amber-500 text-epsNavy font-bold text-xs px-3.5 py-2 rounded-xl shadow-lg cursor-pointer">
+                <span>📷 Ganti Foto</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 pt-12 pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <p class="font-bold text-white text-sm">EPS UMY — Electrical Power Studies (2026/2027)</p>
+        <p class="mt-1">Teknik Elektro, Universitas Muhammadiyah Yogyakarta • Clean Energy, Brighter Future</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-4 font-medium text-slate-300">
+        <a href="#beranda" class="hover:text-epsBright transition-colors">Beranda</a>
+        <a href="#visi-misi" class="hover:text-epsBright transition-colors">Visi &amp; Misi</a>
+        <a href="#struktur" class="hover:text-epsBright transition-colors">Struktur</a>
+        <a href="#galeri" class="hover:text-epsBright transition-colors">Galeri</a>
+        <a href="#festival" class="hover:text-epsBright transition-colors">Festival</a>
+      </div>
+      <div class="text-center sm:text-right font-mono text-slate-500">
+        <p>© 2026/2027 Electrical Power Studies UMY</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING CMS CONTROL BAR (AKTIF SAAT MODE EDIT) ==================== -->
+  <div id="cmsFloatingBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden w-[95%] max-w-5xl bg-epsNavy/95 text-white border-2 border-epsAmber rounded-2xl px-4 py-3 shadow-2xl backdrop-blur-md">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-3 h-3 rounded-full bg-epsAmber animate-ping"></span>
+        <div>
+          <p class="font-display text-xs sm:text-sm font-bold text-epsAmber">MODE EDIT AKTIF</p>
+          <p class="text-[11px] text-slate-300 hidden sm:block">Klik teks bergaris putus untuk edit langsung, atau tambah foto &amp; data.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openGalleryUploadModal()" class="px-3 py-2 rounded-xl bg-epsRed hover:bg-red-700 text-white text-xs font-bold cursor-pointer">
+          📸 + Foto
+        </button>
+        <button onclick="saveAllToStorage(true)" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
+          💾 Simpan
+        </button>
+        <button onclick="downloadStandaloneHtml()" class="px-3 py-2 rounded-xl bg-epsCyan hover:bg-cyan-600 text-epsNavy text-xs font-bold cursor-pointer">
+          ⬇️ Download Web HTML
+        </button>
+        <button onclick="exportJsonData()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer">
+          📤 Export JSON
+        </button>
+        <button onclick="document.getElementById('importJsonInput').click()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer">
+          📥 Import JSON
+        </button>
+        <button onclick="openPinSettingsModal()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-epsAmber text-xs font-semibold cursor-pointer" title="Atur PIN Keamanan">
+          🔒 PIN
+        </button>
+        <button onclick="openResetConfirmModal()" class="px-3 py-2 rounded-xl bg-red-950/80 hover:bg-red-900 text-red-300 text-xs font-semibold border border-red-800 cursor-pointer">
+          🔄 Reset
+        </button>
+        <button onclick="exitEditMode()" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold cursor-pointer">
+          Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Inputs untuk Upload Foto & Import JSON -->
+  <input type="file" id="singleImageFileInput" accept="image/*" class="hidden" />
+  <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importJsonData(event)" />
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastNotification" class="fixed top-24 right-5 z-50 hidden max-w-sm bg-epsNavy text-white border border-slate-700 px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2.5">
+    <span id="toastIcon">✅</span>
+    <span id="toastMessage">Perubahan berhasil disimpan!</span>
+  </div>
+
+  <!-- ==================== MODAL 1: TAMBAH / EDIT FOTO KEGIATAN GALERI ==================== -->
+  <div id="galleryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 relative my-8">
+      <button onclick="closeModal('galleryModal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-epsRed flex items-center justify-center cursor-pointer">✕</button>
+      <span class="font-mono text-xs font-bold text-epsRed uppercase">GALERI DOKUMENTASI EPS UMY</span>
+      <h3 id="galleryModalHeading" class="font-display text-2xl font-bold text-epsDark mt-1">Tambah Foto Kegiatan</h3>
+
+      <form id="galleryForm" class="mt-4 space-y-4">
+        <input type="hidden" id="galEditId" value="" />
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Unggah Foto dari Perangkat (Bisa pilih banyak foto sekaligus)</label>
+          <input type="file" id="galFileInput" accept="image/*" multiple class="w-full text-xs text-slate-600 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-epsRed file:text-white hover:file:bg-red-700 border border-slate-300 rounded-xl p-1.5 cursor-pointer" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Atau Masukkan URL Gambar (Opsional jika tidak unggah file)</label>
+          <input type="url" id="galUrlInput" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-epsRed" />
+        </div>
+
+        <div id="galPreviewBox" class="hidden rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+          <img id="galPreviewImg" src="" alt="Preview Foto" class="w-full h-40 object-cover" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Judul Kegiatan *</label>
+            <input type="text" id="galTitleInput" required placeholder="Contoh: Workshop Sistem Tenaga" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-epsRed" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kategori *</label>
+            <select id="galCategoryInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-epsRed">
+              <option value="Riset & Lab">Riset &amp; Lab</option>
+              <option value="Presentation & Showcase">Presentation &amp; Showcase</option>
+              <option value="Festival Elektro">Festival Elektro</option>
+              <option value="Rapat & Kolaborasi">Rapat &amp; Kolaborasi</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal / Waktu Kegiatan</label>
+          <input type="text" id="galDateInput" placeholder="Contoh: November 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-epsRed" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Singkat</label>
+          <textarea id="galDescInput" rows="2" placeholder="Ceritakan singkat dokumentasi kegiatan ini..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-epsRed"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeModal('galleryModal')" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 cursor-pointer">Batal</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-epsRed hover:bg-red-700 text-white text-xs font-bold shadow-eps-glow cursor-pointer">Simpan ke Galeri</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: LIGHTBOX DETAIL FOTO GALERI ==================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+    <div class="max-w-4xl w-full bg-epsCard border border-white/15 rounded-3xl overflow-hidden shadow-2xl relative">
+      <button onclick="closeModal('lightboxModal')" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-epsRed text-white flex items-center justify-center font-bold cursor-pointer">✕</button>
+      <img id="lightboxImg" src="" alt="Detail Kegiatan" class="w-full max-h-[68vh] object-contain bg-black" />
+      <div class="p-5 sm:p-6 text-white">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="lightboxCat" class="px-3 py-1 rounded-full bg-epsRed text-white font-mono text-xs font-bold">Kategori</span>
+          <span id="lightboxDate" class="font-mono text-xs text-slate-400">Tanggal</span>
+        </div>
+        <h3 id="lightboxTitle" class="font-display text-xl sm:text-2xl font-bold mt-2">Judul Kegiatan</h3>
+        <p id="lightboxDesc" class="text-sm text-slate-300 mt-1.5 leading-relaxed">Deskripsi kegiatan</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: TAMBAH / EDIT PENGURUS ==================== -->
+  <div id="memberModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 relative my-8">
+      <button onclick="closeModal('memberModal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center cursor-pointer">✕</button>
+      <span class="font-mono text-xs font-bold text-epsRed uppercase">STRUKTUR ORGANISASI EPS</span>
+      <h3 id="memberModalHeading" class="font-display text-2xl font-bold text-epsDark mt-1">Edit Data Pengurus</h3>
+
+      <form id="memberForm" class="mt-4 space-y-4">
+        <input type="hidden" id="memEditId" value="" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Foto Profil Pengurus (Unggah Gambar)</label>
+          <input type="file" id="memPhotoFile" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-epsDark file:text-white border border-slate-300 rounded-xl p-1.5 cursor-pointer" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pengurus *</label>
+            <input type="text" id="memNameInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">NIM / Angkatan</label>
+            <input type="text" id="memBatchInput" placeholder="Elektro UMY '24" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Jabatan / Posisi *</label>
+          <input type="text" id="memRoleInput" required placeholder="Contoh: President / Head of Division" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Divisi / Bagian *</label>
+          <select id="memDivisionInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="Top Executive">Top Executive</option>
+            <option value="Div. Riset dan Teknologi">Div. Riset dan Teknologi</option>
+            <option value="Div. Media, Komunikasi, dan Relasi">Div. Media, Komunikasi, dan Relasi</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tugas &amp; Tanggung Jawab Singkat</label>
+          <textarea id="memBioInput" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeModal('memberModal')" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold cursor-pointer">Batal</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-epsRed text-white text-xs font-bold cursor-pointer">Simpan Pengurus</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: TAMBAH / EDIT PROGRAM KERJA ==================== -->
+  <div id="prokerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 relative my-8">
+      <button onclick="closeModal('prokerModal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center cursor-pointer">✕</button>
+      <span class="font-mono text-xs font-bold text-epsRed uppercase">PROGRAM KERJA &amp; PROJECT RISET</span>
+      <h3 id="prokerModalHeading" class="font-display text-2xl font-bold text-epsDark mt-1">Tambah Program Kerja</h3>
+
+      <form id="prokerForm" class="mt-4 space-y-4">
+        <input type="hidden" id="prokerEditId" value="" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Foto Dokumentasi / Ilustrasi Proker (Opsional)</label>
+          <input type="file" id="prokerPhotoFile" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-epsRed file:text-white border border-slate-300 rounded-xl p-1.5 cursor-pointer" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Divisi Penanggung Jawab *</label>
+          <input type="text" id="prokerDivInput" required placeholder="Contoh: Div. Riset dan Teknologi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Program Kerja / Project *</label>
+          <input type="text" id="prokerTitleInput" required placeholder="Contoh: Presentation & Showcase" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Program *</label>
+          <textarea id="prokerDescInput" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Target / Output</label>
+          <input type="text" id="prokerOutputInput" placeholder="Contoh: Hak Cipta (HAKI) / Mahasiswa Elektro" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeModal('prokerModal')" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold cursor-pointer">Batal</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-epsRed text-white text-xs font-bold cursor-pointer">Simpan Program</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: TAMBAH / EDIT TIMELINE ==================== -->
+  <div id="timelineModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 relative my-8">
+      <button onclick="closeModal('timelineModal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center cursor-pointer">✕</button>
+      <span class="font-mono text-xs font-bold text-epsRed uppercase">LINIMASA KEGIATAN 2026/2027</span>
+      <h3 id="timelineModalHeading" class="font-display text-2xl font-bold text-epsDark mt-1">Tambah Agenda Timeline</h3>
+
+      <form id="timelineForm" class="mt-4 space-y-4">
+        <input type="hidden" id="tlEditId" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Waktu / Minggu *</label>
+            <input type="text" id="tlDateInput" required placeholder="Contoh: Minggu ke-2 Nov" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Status Progres *</label>
+            <select id="tlStatusInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+              <option value="Akan Datang">Akan Datang</option>
+              <option value="Sedang Berjalan">Sedang Berjalan</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Agenda *</label>
+          <input type="text" id="tlTitleInput" required placeholder="Contoh: Pertemuan Pertama" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Singkat</label>
+          <textarea id="tlDescInput" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeModal('timelineModal')" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold cursor-pointer">Batal</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-epsRed text-white text-xs font-bold cursor-pointer">Simpan Agenda</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: KEAMANAN PIN & KONFIRMASI RESET ==================== -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeModal('pinModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center cursor-pointer">✕</button>
+      <h3 id="pinModalTitle" class="font-display text-xl font-bold text-epsDark">Masukkan PIN Pengurus</h3>
+      <p id="pinModalDesc" class="text-xs text-slate-600 mt-1">Masukkan PIN untuk mengaktifkan Mode Edit.</p>
+      <form id="pinForm" class="mt-4 space-y-3">
+        <input type="password" id="pinInput" maxlength="12" required placeholder="••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center font-mono text-lg tracking-widest" />
+        <p id="pinErrorText" class="hidden text-xs text-epsRed font-semibold">PIN salah! Silakan coba lagi.</p>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('pinModal')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-epsNavy text-white text-xs font-bold cursor-pointer">Konfirmasi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="resetConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="font-display text-xl font-bold text-epsDark">Reset ke Data Awal?</h3>
+      <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+        Semua perubahan teks, pengurus, dan foto yang diunggah di browser ini akan dikembalikan ke data standar EPS UMY 2026/2027.
+      </p>
+      <div class="flex justify-end gap-2.5 mt-5">
+        <button onclick="closeModal('resetConfirmModal')" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold cursor-pointer">Batal</button>
+        <button onclick="confirmResetDefault()" class="px-4 py-2.5 rounded-xl bg-epsRed text-white text-xs font-bold cursor-pointer">Ya, Reset Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EMBEDDED CMS STATE & ENGINE ==================== -->
+  <script id="eps-embedded-data" type="application/json">
+  {
+    "pin": "",
+    "hero": {
+      "period": "PERIODE 2026 / 2027 • TEKNIK ELEKTRO UMY",
+      "title": "ELECTRICAL POWER STUDIES (EPS)",
+      "tagline": "“CLEAN ENERGY, BRIGHTER FUTURE”",
+      "description": "Wadah resmi pengembangan keilmuan mahasiswa Teknik Elektro Universitas Muhammadiyah Yogyakarta (UMY) untuk berinovasi, meriset sistem ketenagalistrikan dan energi terbarukan, serta melahirkan karya teknologi bernilai Hak Cipta (HAKI) yang berdampak nyata.",
+      "bannerImage": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80",
+      "bannerCaption": "Laboratorium Ketenagalistrikan & Riset Energi Terbarukan UMY"
+    },
+    "vision": "“Menjadi wadah mahasiswa Teknik Elektro UMY untuk berkembang, berinovasi, dan berkontribusi dalam bidang ketenagalistrikan dan energi terbarukan.”",
+    "missions": [
+      { "id": "m1", "title": "Kompetensi & Riset", "text": "Meningkatkan kompetensi melalui pembelajaran dan riset mendalam di sektor sistem tenaga listrik." },
+      { "id": "m2", "title": "Teknologi Relevan", "text": "Mengembangkan teknologi yang relevan dengan kebutuhan energi masa kini dan masa depan." },
+      { "id": "m3", "title": "Kolaborasi & Inovasi", "text": "Membangun budaya kolaborasi dan inovasi antar mahasiswa Teknik Elektro dalam tim riset solid." },
+      { "id": "m4", "title": "Edukasi Energi Bersih", "text": "Mengedukasi masyarakat mengenai pentingnya pemanfaatan energi terbarukan yang berkelanjutan." }
+    ],
+    "expansionDesc": "Jika proker berhasil dan project diakui, akan ada penambahan divisi untuk membuka EPS menjadi organisasi skala universitas: Unit Business / Unit Foundation.",
+    "royaltyDesc": "Hasil riset dijadikan Hak Cipta yang memiliki hak royalti yang kemudian menjadi dana kas EPS. Jika ini berhasil dan dana kas EPS terkumpul cukup banyak, akan muncul divisi baru untuk Foundation Beasiswa bagi calon mahasiswa elektro potensial / kurang mampu.",
+    "members": [
+      {
+        "id": "mem1",
+        "name": "President EPS UMY",
+        "batch": "Teknik Elektro UMY",
+        "role": "President",
+        "division": "Top Executive",
+        "bio": "Memimpin arah strategis organisasi Electrical Power Studies (EPS) UMY, mengawal hilirisasi riset Hak Cipta, dan kolaborasi institusi.",
+        "photo": ""
+      },
+      {
+        "id": "mem2",
+        "name": "General Secretary EPS",
+        "batch": "Elektro UMY 2026/2027",
+        "role": "General Secretary",
+        "division": "Top Executive",
+        "bio": "Mengelola tata kelola administrasi, pengarsipan proposal riset anggota, dan dokumen pengajuan Hak Cipta.",
+        "photo": ""
+      },
+      {
+        "id": "mem3",
+        "name": "General Treasurer EPS",
+        "batch": "Elektro UMY 2026/2027",
+        "role": "General Treasurer",
+        "division": "Top Executive",
+        "bio": "Mengelola dana kas EPS, pengajuan dana hibah institusi, serta transparansi royalti menuju Foundation Beasiswa.",
+        "photo": ""
+      },
+      {
+        "id": "mem4",
+        "name": "Head of Div. Ristek",
+        "batch": "Staff & Member Ristek",
+        "role": "Head of Division",
+        "division": "Div. Riset dan Teknologi",
+        "bio": "Mengawal riset kelompok, Presentation & Showcase, serta pengembangan teknologi energi terbarukan.",
+        "photo": ""
+      },
+      {
+        "id": "mem5",
+        "name": "Head of Div. Medkomrel",
+        "batch": "Staff & Member Medkomrel",
+        "role": "Head of Division",
+        "division": "Div. Media, Komunikasi, dan Relasi",
+        "bio": "Meningkatkan eksistensi Media EPS, edukasi publik mengenai energi bersih, dan kemitraan Festival Elektro.",
+        "photo": ""
+      }
+    ],
+    "prokers": [
+      {
+        "id": "pk1",
+        "division": "Div. Riset dan Teknologi",
+        "title": "1. Presentation & Showcase",
+        "desc": "Mengadakan acara presentasi hasil riset anggota EPS kepada mahasiswa Teknik Elektro UMY untuk menguji dan memamerkan inovasi.",
+        "output": "Presentasi Mahasiswa Elektro (Januari)",
+        "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "id": "pk2",
+        "division": "Div. Media, Komunikasi, dan Relasi",
+        "title": "1. Media EPS",
+        "desc": "Meningkatkan eksistensi media EPS melalui publikasi digital, dokumentasi riset anggota, dan kampanye edukasi energi terbarukan.",
+        "output": "Branding & Edukasi Energi Bersih",
+        "image": "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "id": "pk3",
+        "division": "Project / Proyek Kelompok",
+        "title": "Riset Kelompok Bernilai Hak Cipta",
+        "desc": "Berkelompok membuat project untuk mendapatkan hasil riset yang memiliki nilai Hak Cipta dan royalti bagi kas serta beasiswa EPS.",
+        "output": "Sertifikat Hak Cipta (HAKI) & Royalti",
+        "image": "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "gallery": [
+      {
+        "id": "gal1",
+        "title": "Riset Sistem Tenaga & Energi Terbarukan",
+        "category": "Riset & Lab",
+        "date": "November 2026",
+        "desc": "Pengujian rangkaian konversi daya dan simulasi sistem tenaga listrik oleh anggota Divisi Riset dan Teknologi EPS UMY.",
+        "image": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        "id": "gal2",
+        "title": "Presentation & Showcase Hasil Riset Anggota",
+        "category": "Presentation & Showcase",
+        "date": "Januari 2027",
+        "desc": "Pemaparan gagasan dan prototipe project kelompok di hadapan civitas mahasiswa Teknik Elektro UMY.",
+        "image": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        "id": "gal3",
+        "title": "Pameran Project & Persiapan Festival Elektro",
+        "category": "Festival Elektro",
+        "date": "Mei 2027",
+        "desc": "Kolaborasi tim Event Organizer EPS dalam menyiapkan booth pameran teknologi dan panggung Festival Elektro.",
+        "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80"
+      }
+    ],
+    "timeline": [
+      { "id": "tl1", "date": "Minggu ke-2 Nov", "title": "Pertemuan Pertama", "desc": "Kick-off kepengurusan 2026/2027 & brainstorming ide awal.", "status": "Selesai" },
+      { "id": "tl2", "date": "Minggu ke-3 Nov", "title": "Pengumpulan Proposal", "desc": "Penyerahan draf proposal riset dari masing-masing anggota.", "status": "Sedang Berjalan" },
+      { "id": "tl3", "date": "Minggu ke-3 Nov", "title": "Penilaian Proposal", "desc": "Seleksi kelayakan inovasi & potensi pendaftaran Hak Cipta.", "status": "Akan Datang" },
+      { "id": "tl4", "date": "Minggu ke-4 Nov", "title": "Presentasi Project", "desc": "Presentasi konsep project di hadapan forum internal EPS.", "status": "Akan Datang" },
+      { "id": "tl5", "date": "Minggu ke-4 Nov", "title": "Pembentukan Tim", "desc": "Pembentukan kelompok riset solid lintas keahlian Elektro.", "status": "Akan Datang" },
+      { "id": "tl6", "date": "Minggu ke-1 Des", "title": "Mengajukan Rencana Penelitian", "desc": "Pengajuan rencana penelitian & dana hibah ke institusi.", "status": "Akan Datang" },
+      { "id": "tl7", "date": "Januari", "title": "Presentasi Mahasiswa Elektro", "desc": "Showcase progres riset kepada mahasiswa Teknik Elektro UMY.", "status": "Akan Datang" },
+      { "id": "tl8", "date": "Mei", "title": "Festival Elektro", "desc": "Pameran Project-Project EPS dan Festival Musik.", "status": "Akan Datang" }
+    ],
+    "festival": {
+      "title": "FESTIVAL ELEKTRO",
+      "subtitle": "Pameran Project-Project EPS dan Festival Musik",
+      "note": "Terbentuk menjadi Event Organizer (EO) internal yang memiliki tugas masing-masing (Perkab, Sponsorship, Acara, Publikasi, dll.). Nama resmi event akan didiskusikan bersama seluruh anggota EPS UMY.",
+      "bannerImage": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80",
+      "caption": "Pameran Inovasi Ketenagalistrikan & Panggung Musik Mahasiswa",
+      "eoRoles": ["Ketua Pelaksana EO", "Divisi Perkab", "Divisi Sponsorship", "Divisi Acara & Musik", "Divisi Pameran Project", "Divisi Publikasi & Dokumentasi"]
+    }
+  }
+  </script>
+
+  <script>
+    // ==================== STATE & INDEXEDDB / LOCALSTORAGE ENGINE ====================
+    const STORAGE_KEY = 'eps_umy_cms_2026_2027_v1';
+    const DB_NAME = 'EpsUmyCmsDB';
+    const DB_STORE = 'cmsState';
+
+    const DEFAULT_DATA = JSON.parse(document.getElementById('eps-embedded-data').textContent);
+    let appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    let isEditMode = false;
+    let currentGalleryFilter = 'Semua';
+    let pinModalPurpose = 'unlock'; // 'unlock' | 'set'
+
+    // IndexedDB Helper untuk kapasitas foto besar (puluhan foto beresolusi tinggi)
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadSavedState() {
+      try {
+        const db = await openDatabase();
+        const tx = db.transaction(DB_STORE, 'readonly');
+        const store = tx.objectStore(DB_STORE);
+        const getReq = store.get(STORAGE_KEY);
+        const result = await new Promise((res) => {
+          getReq.onsuccess = () => res(getReq.result);
+          getReq.onerror = () => res(null);
+        });
+        if (result) {
+          appData = { ...DEFAULT_DATA, ...result };
+          return;
+        }
+      } catch (e) {
+        // Fallback ke localStorage
+      }
+      try {
+        const ls = localStorage.getItem(STORAGE_KEY);
+        if (ls) {
+          appData = { ...DEFAULT_DATA, ...JSON.parse(ls) };
+        }
+      } catch (e) {}
+    }
+
+    async function saveAllToStorage(showToastMsg = false) {
+      try {
+        const db = await openDatabase();
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        tx.objectStore(DB_STORE).put(appData, STORAGE_KEY);
+      } catch (e) {}
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {}
+      if (showToastMsg) {
+        showToast('💾 Semua perubahan & foto tersimpan permanen di browser!');
+      }
+    }
+
+    // Kompresi Gambar Otomatis via Canvas agar ringan, cepat, dan tajam
+    function compressImageFile(file, maxWidth = 1280, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderAll() {
+      // Hero
+      document.getElementById('hero-period').textContent = appData.hero.period;
+      document.getElementById('hero-title').textContent = appData.hero.title;
+      document.getElementById('hero-tagline').textContent = appData.hero.tagline;
+      document.getElementById('hero-description').textContent = appData.hero.description;
+      document.getElementById('hero-banner-img').src = appData.hero.bannerImage;
+      document.getElementById('hero-banner-caption').textContent = appData.hero.bannerCaption;
+
+      // Visi & Misi
+      document.getElementById('vision-text').textContent = appData.vision;
+      renderMissions();
+
+      // Ekspansi & Royalti
+      document.getElementById('expansion-desc').textContent = appData.expansionDesc;
+      document.getElementById('royalty-desc').textContent = appData.royaltyDesc;
+
+      // Pengurus, Proker, Galeri, Timeline, Festival
+      renderMembers();
+      renderProkers();
+      renderGallery();
+      renderTimeline();
+      renderFestival();
+
+      // Terapkan contentEditable sesuai status Mode Edit
+      applyEditableAttributes();
+    }
+
+    function renderMissions() {
+      const grid = document.getElementById('missionsGrid');
+      grid.innerHTML = appData.missions.map((m, idx) => `
+        <div class="group bg-white rounded-2xl p-6 border border-slate-200 shadow-eps-card hover:border-epsRed transition-all relative flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-red-50 text-epsRed">MISI 0${idx + 1}</span>
+              <button onclick="deleteMissionItem('${m.id}')" class="edit-only text-xs font-bold text-red-600 hover:bg-red-50 px-2 py-1 rounded-lg cursor-pointer" title="Hapus Misi">🗑️ Hapus</button>
+            </div>
+            <h3 data-editable="missions.${idx}.title" class="font-display text-lg font-bold text-epsDark mb-2">${escapeHtml(m.title)}</h3>
+            <p data-editable="missions.${idx}.text" class="text-slate-600 text-sm leading-relaxed">${escapeHtml(m.text)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMembers() {
+      const grid = document.getElementById('membersGrid');
+      grid.innerHTML = appData.members.map((mem) => {
+        const initials = mem.name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+        const avatarHtml = mem.photo
+          ? `<img src="${mem.photo}" alt="${escapeHtml(mem.name)}" class="w-16 h-16 rounded-2xl object-cover border-2 border-epsRed/40 flex-shrink-0" />`
+          : `<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-epsRed to-epsNavy text-white font-display font-bold text-xl flex items-center justify-center flex-shrink-0 shadow-md">${initials}</div>`;
+
+        return `
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-eps-card hover:border-epsRed transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-epsDark">${escapeHtml(mem.division)}</span>
+                <div class="edit-only items-center gap-1.5">
+                  <button onclick="openMemberModal('${mem.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold cursor-pointer">✏️ Edit</button>
+                  <button onclick="deleteMember('${mem.id}')" class="px-2 py-1 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold cursor-pointer">🗑️</button>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                ${avatarHtml}
+                <div>
+                  <span class="font-mono text-xs font-bold text-epsRed uppercase">${escapeHtml(mem.role)}</span>
+                  <h3 class="font-display text-lg font-bold text-epsDark">${escapeHtml(mem.name)}</h3>
+                  <p class="text-xs text-slate-500 font-medium">${escapeHtml(mem.batch)}</p>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-4">${escapeHtml(mem.bio)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderProkers() {
+      const grid = document.getElementById('prokerGrid');
+      grid.innerHTML = appData.prokers.map((pk) => `
+        <div class="rounded-3xl border border-slate-200 bg-slate-50/70 overflow-hidden hover:border-epsRed hover:shadow-eps-card transition-all flex flex-col justify-between">
+          <div>
+            ${pk.image ? `
+              <div class="relative h-44 w-full bg-slate-200 overflow-hidden">
+                <img src="${pk.image}" alt="${escapeHtml(pk.title)}" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-epsNavy/90 text-white font-mono text-[11px] font-bold">${escapeHtml(pk.division)}</span>
+              </div>
+            ` : ''}
+            <div class="p-6">
+              ${!pk.image ? `<span class="inline-block mb-3 px-3 py-1 rounded-lg bg-epsNavy text-white font-mono text-[11px] font-bold">${escapeHtml(pk.division)}</span>` : ''}
+              <h3 class="font-display text-xl font-bold text-epsDark">${escapeHtml(pk.title)}</h3>
+              <p class="text-slate-600 text-sm leading-relaxed mt-2.5">${escapeHtml(pk.desc)}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-5 pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold text-epsRed">${escapeHtml(pk.output)}</span>
+            <div class="edit-only items-center gap-1.5">
+              <button onclick="openProkerModal('${pk.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold cursor-pointer">✏️ Edit</button>
+              <button onclick="deleteProker('${pk.id}')" class="px-2 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">🗑️</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      const filtered = currentGalleryFilter === 'Semua'
+        ? appData.gallery
+        : appData.gallery.filter(item => item.category === currentGalleryFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-14 rounded-3xl border-2 border-dashed border-slate-300 bg-slate-50">
+            <p class="font-display text-lg font-bold text-slate-700">Belum ada foto di kategori "${escapeHtml(currentGalleryFilter)}"</p>
+            <button onclick="openGalleryUploadModal()" class="mt-3 inline-flex items-center gap-2 bg-epsRed text-white text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer">
+              📸 + Unggah Foto Kegiatan Pertama
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => `
+        <div class="group bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-eps-card hover:border-epsRed transition-all flex flex-col justify-between">
+          <div>
+            <div onclick="openLightbox('${item.id}')" class="relative h-56 bg-slate-900 overflow-hidden cursor-pointer">
+              <img src="${item.image}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80"></div>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-epsRed text-white font-mono text-[11px] font-bold shadow">
+                ${escapeHtml(item.category)}
+              </span>
+              <span class="absolute bottom-3 left-4 font-mono text-xs text-slate-200 font-semibold">
+                📅 ${escapeHtml(item.date || '2026/2027')}
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 onclick="openLightbox('${item.id}')" class="font-display text-lg font-bold text-epsDark hover:text-epsRed cursor-pointer transition-colors">
+                ${escapeHtml(item.title)}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed line-clamp-3">
+                ${escapeHtml(item.desc)}
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between">
+            <button onclick="openLightbox('${item.id}')" class="text-xs font-bold text-epsRed hover:underline cursor-pointer">Perbesar Foto →</button>
+            <div class="edit-only items-center gap-1.5">
+              <button onclick="openGalleryUploadModal('${item.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold cursor-pointer">✏️ Edit</button>
+              <button onclick="deleteGalleryItem('${item.id}')" class="px-2 py-1 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold cursor-pointer">🗑️</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderTimeline() {
+      const grid = document.getElementById('timelineGrid');
+      grid.innerHTML = appData.timeline.map((item, idx) => {
+        let badgeStyle = 'bg-slate-200 text-slate-700';
+        if (item.status === 'Selesai') badgeStyle = 'bg-emerald-100 text-emerald-800';
+        else if (item.status === 'Sedang Berjalan') badgeStyle = 'bg-amber-100 text-amber-800';
+
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 hover:border-epsRed hover:shadow-eps-card transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-epsRed text-white font-mono text-xs font-bold">${escapeHtml(item.date)}</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[10px] font-bold ${badgeStyle}">${escapeHtml(item.status)}</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-epsDark">${escapeHtml(item.title)}</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${escapeHtml(item.desc)}</p>
+            </div>
+            <div class="edit-only items-center justify-end gap-1.5 mt-4 pt-3 border-t border-slate-100">
+              <button onclick="openTimelineModal('${item.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold cursor-pointer">✏️ Edit</button>
+              <button onclick="deleteTimelineItem('${item.id}')" class="px-2 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFestival() {
+      document.getElementById('festival-title').textContent = appData.festival.title;
+      document.getElementById('festival-subtitle').textContent = appData.festival.subtitle;
+      document.getElementById('festival-note').textContent = appData.festival.note;
+      document.getElementById('festival-banner-img').src = appData.festival.bannerImage;
+      document.getElementById('festival-caption').textContent = appData.festival.caption;
+
+      const list = document.getElementById('eoRolesList');
+      list.innerHTML = appData.festival.eoRoles.map((role, idx) => `
+        <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold text-white">
+          <span>⚡ ${escapeHtml(role)}</span>
+          <button onclick="removeEoRole(${idx})" class="edit-only text-red-400 hover:text-red-300 font-bold ml-1 cursor-pointer">✕</button>
+        </span>
+      `).join('');
+    }
+
+    // ==================== INLINE CONTENTEDITABLE BINDING ====================
+    function applyEditableAttributes() {
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        el.contentEditable = isEditMode ? 'true' : 'false';
+        el.onblur = () => {
+          const path = el.getAttribute('data-editable');
+          setNestedValue(appData, path, el.textContent.trim());
+          saveAllToStorage(false);
+        };
+      });
+    }
+
+    function setNestedValue(obj, path, value) {
+      const keys = path.split('.');
+      let current = obj;
+      for (let i = 0; i < keys.length - 1; i++) {
+        current = current[keys[i]];
+      }
+      current[keys[keys.length - 1]] = value;
+    }
+
+    // ==================== MODE EDIT & PIN SECURITY ====================
+    function handleToggleEditMode() {
+      if (isEditMode) {
+        exitEditMode();
+        return;
+      }
+      if (appData.pin && appData.pin.trim() !== '') {
+        pinModalPurpose = 'unlock';
+        document.getElementById('pinModalTitle').textContent = 'Masukkan PIN Mode Edit';
+        document.getElementById('pinModalDesc').textContent = 'Masukkan PIN keamanan pengurus EPS untuk mengedit konten.';
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinErrorText').classList.add('hidden');
+        openModal('pinModal');
+      } else {
+        enterEditMode();
+      }
+    }
+
+    function enterEditMode() {
+      isEditMode = true;
+      document.body.classList.add('edit-mode-active');
+      document.getElementById('cmsFloatingBar').classList.remove('hidden');
+      const btn = document.getElementById('toggleEditModeBtn');
+      btn.classList.replace('bg-epsNavy', 'bg-epsAmber');
+      btn.classList.replace('text-white', 'text-epsNavy');
+      document.getElementById('editModeIcon').textContent = '🔓';
+      document.getElementById('editModeLabel').textContent = 'Edit Aktif';
+      applyEditableAttributes();
+      showToast('✏️ Mode Edit aktif! Klik teks atau tombol edit untuk mengubah konten.');
+    }
+
+    function exitEditMode() {
+      isEditMode = false;
+      document.body.classList.remove('edit-mode-active');
+      document.getElementById('cmsFloatingBar').classList.add('hidden');
+      const btn = document.getElementById('toggleEditModeBtn');
+      btn.classList.replace('bg-epsAmber', 'bg-epsNavy');
+      btn.classList.replace('text-epsNavy', 'text-white');
+      document.getElementById('editModeIcon').textContent = '✏️';
+      document.getElementById('editModeLabel').textContent = 'Mode Edit';
+      applyEditableAttributes();
+      saveAllToStorage(true);
+    }
+
+    function openPinSettingsModal() {
+      pinModalPurpose = 'set';
+      document.getElementById('pinModalTitle').textContent = 'Atur PIN Keamanan CMS';
+      document.getElementById('pinModalDesc').textContent = 'Buat PIN baru (kosongkan lalu simpan jika ingin menonaktifkan PIN).';
+      document.getElementById('pinInput').value = appData.pin || '';
+      document.getElementById('pinErrorText').classList.add('hidden');
+      document.getElementById('pinInput').required = false;
+      openModal('pinModal');
+    }
+
+    document.getElementById('pinForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('pinInput').value.trim();
+      if (pinModalPurpose === 'unlock') {
+        if (val === appData.pin) {
+          closeModal('pinModal');
+          enterEditMode();
+        } else {
+          document.getElementById('pinErrorText').classList.remove('hidden');
+        }
+      } else {
+        appData.pin = val;
+        saveAllToStorage(false);
+        closeModal('pinModal');
+        showToast(val ? '🔒 PIN keamanan berhasil disimpan!' : '🔓 PIN keamanan dinonaktifkan.');
+      }
+    });
+
+    // ==================== SINGLE BANNER IMAGE UPLOADER ====================
+    let pendingBannerPath = '';
+    let pendingBannerImgId = '';
+
+    function triggerImageUpload(dataPath, imgElementId) {
+      pendingBannerPath = dataPath;
+      pendingBannerImgId = imgElementId;
+      document.getElementById('singleImageFileInput').click();
+    }
+
+    document.getElementById('singleImageFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const base64 = await compressImageFile(file, 1400, 0.85);
+      setNestedValue(appData, pendingBannerPath, base64);
+      document.getElementById(pendingBannerImgId).src = base64;
+      await saveAllToStorage(true);
+      e.target.value = '';
+    });
+
+    // ==================== GALERI KEGIATAN CRUD & MULTI-UPLOAD ====================
+    function setGalleryFilter(cat) {
+      currentGalleryFilter = cat;
+      document.querySelectorAll('.gal-filter-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'gal-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-epsDark text-white cursor-pointer';
+        } else {
+          btn.className = 'gal-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+        }
+      });
+      renderGallery();
+    }
+
+    function openGalleryUploadModal(editId = '') {
+      document.getElementById('galEditId').value = editId;
+      document.getElementById('galFileInput').value = '';
+      document.getElementById('galPreviewBox').classList.add('hidden');
+
+      if (editId) {
+        const item = appData.gallery.find(g => g.id === editId);
+        if (!item) return;
+        document.getElementById('galleryModalHeading').textContent = 'Edit Foto Kegiatan';
+        document.getElementById('galTitleInput').value = item.title;
+        document.getElementById('galCategoryInput').value = item.category;
+        document.getElementById('galDateInput').value = item.date;
+        document.getElementById('galDescInput').value = item.desc;
+        document.getElementById('galUrlInput').value = item.image.startsWith('data:') ? '' : item.image;
+        document.getElementById('galPreviewImg').src = item.image;
+        document.getElementById('galPreviewBox').classList.remove('hidden');
+      } else {
+        document.getElementById('galleryModalHeading').textContent = 'Tambah Foto Kegiatan';
+        document.getElementById('galTitleInput').value = '';
+        document.getElementById('galCategoryInput').value = 'Riset & Lab';
+        document.getElementById('galDateInput').value = '2026/2027';
+        document.getElementById('galDescInput').value = '';
+        document.getElementById('galUrlInput').value = '';
+      }
+      openModal('galleryModal');
+    }
+
+    document.getElementById('galFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const preview = await compressImageFile(file, 800, 0.75);
+      document.getElementById('galPreviewImg').src = preview;
+      document.getElementById('galPreviewBox').classList.remove('hidden');
+      if (!document.getElementById('galTitleInput').value) {
+        document.getElementById('galTitleInput').value = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
+      }
+    });
+
+    document.getElementById('galleryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('galEditId').value;
+      const files = Array.from(document.getElementById('galFileInput').files);
+      const urlInput = document.getElementById('galUrlInput').value.trim();
+      const title = document.getElementById('galTitleInput').value.trim();
+      const category = document.getElementById('galCategoryInput').value;
+      const date = document.getElementById('galDateInput').value.trim() || '2026/2027';
+      const desc = document.getElementById('galDescInput').value.trim();
+
+      if (editId) {
+        const idx = appData.gallery.findIndex(g => g.id === editId);
+        if (idx !== -1) {
+          let imgSrc = appData.gallery[idx].image;
+          if (files.length > 0) imgSrc = await compressImageFile(files[0], 1280, 0.82);
+          else if (urlInput) imgSrc = urlInput;
+
+          appData.gallery[idx] = { ...appData.gallery[idx], title, category, date, desc, image: imgSrc };
+        }
+      } else {
+        if (files.length > 0) {
+          for (let i = 0; i < files.length; i++) {
+            const compressed = await compressImageFile(files[i], 1280, 0.82);
+            appData.gallery.unshift({
+              id: 'gal_' + Date.now() + '_' + i,
+              title: files.length > 1 ? `${title} (${i + 1})` : title,
+              category,
+              date,
+              desc,
+              image: compressed
+            });
+          }
+        } else if (urlInput) {
+          appData.gallery.unshift({
+            id: 'gal_' + Date.now(),
+            title,
+            category,
+            date,
+            desc,
+            image: urlInput
+          });
+        } else {
+          showToast('⚠️ Pilih file foto atau masukkan URL gambar terlebih dahulu!');
+          return;
+        }
+      }
+
+      renderGallery();
+      await saveAllToStorage(true);
+      closeModal('galleryModal');
+    });
+
+    async function deleteGalleryItem(id) {
+      appData.gallery = appData.gallery.filter(g => g.id !== id);
+      renderGallery();
+      await saveAllToStorage(true);
+    }
+
+    function openLightbox(id) {
+      const item = appData.gallery.find(g => g.id === id);
+      if (!item) return;
+      document.getElementById('lightboxImg').src = item.image;
+      document.getElementById('lightboxCat').textContent = item.category;
+      document.getElementById('lightboxDate').textContent = item.date;
+      document.getElementById('lightboxTitle').textContent = item.title;
+      document.getElementById('lightboxDesc').textContent = item.desc;
+      openModal('lightboxModal');
+    }
+
+    // ==================== VISI MISI, PENGURUS, PROKER, TIMELINE CRUD ====================
+    async function addMissionItem() {
+      appData.missions.push({
+        id: 'm_' + Date.now(),
+        title: 'Pilar Misi Baru',
+        text: 'Klik teks ini dalam Mode Edit untuk menulis deskripsi misi baru EPS UMY.'
+      });
+      renderMissions();
+      applyEditableAttributes();
+      await saveAllToStorage(true);
+    }
+
+    async function deleteMissionItem(id) {
+      appData.missions = appData.missions.filter(m => m.id !== id);
+      renderMissions();
+      applyEditableAttributes();
+      await saveAllToStorage(true);
+    }
+
+    // Members CRUD
+    function openMemberModal(editId = '') {
+      document.getElementById('memEditId').value = editId;
+      document.getElementById('memPhotoFile').value = '';
+      if (editId) {
+        const mem = appData.members.find(m => m.id === editId);
+        document.getElementById('memberModalHeading').textContent = 'Edit Data Pengurus';
+        document.getElementById('memNameInput').value = mem.name;
+        document.getElementById('memBatchInput').value = mem.batch;
+        document.getElementById('memRoleInput').value = mem.role;
+        document.getElementById('memDivisionInput').value = mem.division;
+        document.getElementById('memBioInput').value = mem.bio;
+      } else {
+        document.getElementById('memberModalHeading').textContent = 'Tambah Pengurus / Staff';
+        document.getElementById('memNameInput').value = '';
+        document.getElementById('memBatchInput').value = 'Elektro UMY 2026/2027';
+        document.getElementById('memRoleInput').value = 'Staff / Member';
+        document.getElementById('memDivisionInput').value = 'Div. Riset dan Teknologi';
+        document.getElementById('memBioInput').value = '';
+      }
+      openModal('memberModal');
+    }
+
+    document.getElementById('memberForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('memEditId').value;
+      const file = document.getElementById('memPhotoFile').files[0];
+      const name = document.getElementById('memNameInput').value.trim();
+      const batch = document.getElementById('memBatchInput').value.trim();
+      const role = document.getElementById('memRoleInput').value.trim();
+      const division = document.getElementById('memDivisionInput').value;
+      const bio = document.getElementById('memBioInput').value.trim();
+
+      let photoData = '';
+      if (file) photoData = await compressImageFile(file, 500, 0.85);
+
+      if (editId) {
+        const idx = appData.members.findIndex(m => m.id === editId);
+        if (idx !== -1) {
+          appData.members[idx] = {
+            ...appData.members[idx],
+            name, batch, role, division, bio,
+            photo: photoData || appData.members[idx].photo
+          };
+        }
+      } else {
+        appData.members.push({
+          id: 'mem_' + Date.now(),
+          name, batch, role, division, bio,
+          photo: photoData
+        });
+      }
+      renderMembers();
+      await saveAllToStorage(true);
+      closeModal('memberModal');
+    });
+
+    async function deleteMember(id) {
+      appData.members = appData.members.filter(m => m.id !== id);
+      renderMembers();
+      await saveAllToStorage(true);
+    }
+
+    // Proker CRUD
+    function openProkerModal(editId = '') {
+      document.getElementById('prokerEditId').value = editId;
+      document.getElementById('prokerPhotoFile').value = '';
+      if (editId) {
+        const pk = appData.prokers.find(p => p.id === editId);
+        document.getElementById('prokerModalHeading').textContent = 'Edit Program Kerja';
+        document.getElementById('prokerDivInput').value = pk.division;
+        document.getElementById('prokerTitleInput').value = pk.title;
+        document.getElementById('prokerDescInput').value = pk.desc;
+        document.getElementById('prokerOutputInput').value = pk.output;
+      } else {
+        document.getElementById('prokerModalHeading').textContent = 'Tambah Program Kerja';
+        document.getElementById('prokerDivInput').value = 'Div. Riset dan Teknologi';
+        document.getElementById('prokerTitleInput').value = '';
+        document.getElementById('prokerDescInput').value = '';
+        document.getElementById('prokerOutputInput').value = 'Hak Cipta (HAKI)';
+      }
+      openModal('prokerModal');
+    }
+
+    document.getElementById('prokerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('prokerEditId').value;
+      const file = document.getElementById('prokerPhotoFile').files[0];
+      const division = document.getElementById('prokerDivInput').value.trim();
+      const title = document.getElementById('prokerTitleInput').value.trim();
+      const desc = document.getElementById('prokerDescInput').value.trim();
+      const output = document.getElementById('prokerOutputInput').value.trim();
+
+      let image = '';
+      if (file) image = await compressImageFile(file, 1000, 0.82);
+
+      if (editId) {
+        const idx = appData.prokers.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          appData.prokers[idx] = {
+            ...appData.prokers[idx],
+            division, title, desc, output,
+            image: image || appData.prokers[idx].image
+          };
+        }
+      } else {
+        appData.prokers.push({
+          id: 'pk_' + Date.now(),
+          division, title, desc, output, image
+        });
+      }
+      renderProkers();
+      await saveAllToStorage(true);
+      closeModal('prokerModal');
+    });
+
+    async function deleteProker(id) {
+      appData.prokers = appData.prokers.filter(p => p.id !== id);
+      renderProkers();
+      await saveAllToStorage(true);
+    }
+
+    // Timeline CRUD
+    function openTimelineModal(editId = '') {
+      document.getElementById('tlEditId').value = editId;
+      if (editId) {
+        const item = appData.timeline.find(t => t.id === editId);
+        document.getElementById('timelineModalHeading').textContent = 'Edit Agenda Timeline';
+        document.getElementById('tlDateInput').value = item.date;
+        document.getElementById('tlStatusInput').value = item.status;
+        document.getElementById('tlTitleInput').value = item.title;
+        document.getElementById('tlDescInput').value = item.desc;
+      } else {
+        document.getElementById('timelineModalHeading').textContent = 'Tambah Agenda Timeline';
+        document.getElementById('tlDateInput').value = '';
+        document.getElementById('tlStatusInput').value = 'Akan Datang';
+        document.getElementById('tlTitleInput').value = '';
+        document.getElementById('tlDescInput').value = '';
+      }
+      openModal('timelineModal');
+    }
+
+    document.getElementById('timelineForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('tlEditId').value;
+      const date = document.getElementById('tlDateInput').value.trim();
+      const status = document.getElementById('tlStatusInput').value;
+      const title = document.getElementById('tlTitleInput').value.trim();
+      const desc = document.getElementById('tlDescInput').value.trim();
+
+      if (editId) {
+        const idx = appData.timeline.findIndex(t => t.id === editId);
+        if (idx !== -1) appData.timeline[idx] = { ...appData.timeline[idx], date, status, title, desc };
+      } else {
+        appData.timeline.push({ id: 'tl_' + Date.now(), date, status, title, desc });
+      }
+      renderTimeline();
+      await saveAllToStorage(true);
+      closeModal('timelineModal');
+    });
+
+    async function deleteTimelineItem(id) {
+      appData.timeline = appData.timeline.filter(t => t.id !== id);
+      renderTimeline();
+      await saveAllToStorage(true);
+    }
+
+    // EO Roles Festival Elektro
+    async function addEoRole() {
+      appData.festival.eoRoles.push('Divisi EO Baru');
+      renderFestival();
+      await saveAllToStorage(true);
+    }
+
+    async function removeEoRole(idx) {
+      appData.festival.eoRoles.splice(idx, 1);
+      renderFestival();
+      await saveAllToStorage(true);
+    }
+
+    // ==================== EXPORT HTML STANDALONE, JSON & RESET ====================
+    function downloadStandaloneHtml() {
+      const wasEdit = isEditMode;
+      if (wasEdit) {
+        document.body.classList.remove('edit-mode-active');
+        document.getElementById('cmsFloatingBar').classList.add('hidden');
+      }
+
+      // Perbarui script JSON tertanam di dalam dokumen agar file hasil unduhan menyimpan semua foto & teks baru
+      const dataScript = document.getElementById('eps-embedded-data');
+      dataScript.textContent = '\n' + JSON.stringify(appData, null, 2) + '\n';
+
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'EPS-UMY-2026-2027-Updated.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      if (wasEdit) {
+        document.body.classList.add('edit-mode-active');
+        document.getElementById('cmsFloatingBar').classList.remove('hidden');
+      }
+      showToast('⬇️ File HTML mandiri berhasil diunduh beserta seluruh foto!');
+    }
+
+    function exportJsonData() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'eps-umy-2026-2027-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📤 File backup JSON berhasil diekspor!');
+    }
+
+    function importJsonData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          appData = { ...DEFAULT_DATA, ...imported };
+          renderAll();
+          await saveAllToStorage(true);
+          showToast('📥 Data JSON berhasil diimpor dan diterapkan!');
+        } catch (err) {
+          showToast('⚠️ Format file JSON tidak valid!');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function openResetConfirmModal() {
+      openModal('resetConfirmModal');
+    }
+
+    async function confirmResetDefault() {
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      localStorage.removeItem(STORAGE_KEY);
+      try {
+        const db = await openDatabase();
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        tx.objectStore(DB_STORE).delete(STORAGE_KEY);
+      } catch (e) {}
+      renderAll();
+      closeModal('resetConfirmModal');
+      showToast('🔄 Seluruh data dikembalikan ke pengaturan awal EPS UMY.');
+    }
+
+    // ==================== 5-STEP ALUR MISI & 3-PHASE CANVAS ====================
+    const missionSteps = {
+      1: {
+        badge: 'DETAIL TAHAP 01 / 05',
+        title: 'Proposal dari Brainstorming / Anggota',
+        text: 'Setiap anggota EPS menggali permasalahan nyata di bidang ketenagalistrikan dan energi terbarukan, lalu menuangkannya menjadi proposal ide awal yang terstruktur.'
+      },
+      2: {
+        badge: 'DETAIL TAHAP 02 / 05',
+        title: 'Presentasi / Anggota',
+        text: 'Anggota mempresentasikan gagasan proposal di hadapan forum EPS untuk diuji kelayakan teknis, kebaruan teknologi, serta potensi aplikasinya.'
+      },
+      3: {
+        badge: 'DETAIL TAHAP 03 / 05',
+        title: 'Pembentukan Tim',
+        text: 'Proposal yang lolos penilaian dibentuk menjadi tim riset kolaboratif lintas minat agar pengerjaan prototipe berjalan efektif dan terarah.'
+      },
+      4: {
+        badge: 'DETAIL TAHAP 04 / 05',
+        title: 'Pengajuan Dana Hibah dari Institusi',
+        text: 'Tim menyusun rencana penelitian resmi untuk diajukan guna memperoleh dukungan pendanaan hibah dari institusi / Program Studi Teknik Elektro UMY.'
+      },
+      5: {
+        badge: 'DETAIL TAHAP 05 / 05',
+        title: 'Keberhasilan Project untuk Pemberian Dampak',
+        text: 'Hasil riset didaftarkan sebagai Hak Cipta bernilai royalti yang memperkuat dana kas EPS dan bermuara pada pembentukan Foundation Beasiswa mahasiswa Elektro.'
+      }
+    };
+
+    function setMissionStep(step) {
+      const info = missionSteps[step];
+      document.getElementById('stepDetailBadge').textContent = info.badge;
+      document.getElementById('stepDetailTitle').textContent = info.title;
+      document.getElementById('stepDetailText').textContent = info.text;
+
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById(`step-btn-${i}`);
+        if (i === step) {
+          btn.className = 'mission-step-btn text-left p-5 rounded-2xl bg-epsRed border-2 border-red-400 shadow-eps-glow transition-all cursor-pointer';
+          btn.querySelector('span').className = 'font-mono text-xs font-bold text-red-100';
+        } else {
+          btn.className = 'mission-step-btn text-left p-5 rounded-2xl bg-white/5 border-2 border-white/10 hover:border-epsRed/60 transition-all cursor-pointer';
+          btn.querySelector('span').className = 'font-mono text-xs font-bold text-epsAmber';
+        }
+      }
+    }
+
+    // 3-Phase Waveform Canvas
+    const canvas = document.getElementById('powerWaveCanvas');
+    const ctx = canvas.getContext('2d');
+    const loadSlider = document.getElementById('loadSlider');
+    const freqSlider = document.getElementById('freqSlider');
+    let phase = 0;
+    let amplitudeFactor = 0.8;
+    let freqHz = 50;
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = canvas.parentElement.clientWidth - 16;
+      canvas.height = 80;
+    }
+
+    loadSlider.addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      amplitudeFactor = val / 100;
+      document.getElementById('loadPercent').textContent = `${val}%`;
+      updateTelemetryText();
+    });
+
+    freqSlider.addEventListener('input', (e) => {
+      freqHz = parseInt(e.target.value, 10);
+      document.getElementById('freqValue').textContent = `${freqHz}Hz`;
+      updateTelemetryText();
+    });
+
+    function updateTelemetryText() {
+      const kv = (18.5 + amplitudeFactor * 2.0).toFixed(1);
+      document.getElementById('voltageReadout').textContent = `${freqHz}.0 Hz • ${kv} kV`;
+    }
+
+    function drawWaveforms() {
+      if (!ctx || !canvas) return;
+      const w = canvas.width;
+      const h = canvas.height;
+      const midY = h / 2;
+      ctx.clearRect(0, 0, w, h);
+
+      const phases = [
+        { offset: 0, color: '#EF4444', width: 2.4 },
+        { offset: (2 * Math.PI) / 3, color: '#06B6D4', width: 1.8 },
+        { offset: (4 * Math.PI) / 3, color: 'rgba(255,255,255,0.45)', width: 1.4 }
+      ];
+
+      phases.forEach(p => {
+        ctx.beginPath();
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.width;
+        for (let x = 0; x <= w; x += 2) {
+          const y = midY + Math.sin(x * (freqHz / 1800) + phase + p.offset) * (midY * 0.78 * amplitudeFactor);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+
+      phase -= (freqHz / 900);
+      requestAnimationFrame(drawWaveforms);
+    }
+
+    // ==================== UTILITIES & INIT ====================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      document.getElementById('menuIconOpen').classList.toggle('hidden', !isHidden);
+      document.getElementById('menuIconClose').classList.toggle('hidden', isHidden);
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      document.getElementById('menuIconOpen').classList.remove('hidden');
+      document.getElementById('menuIconClose').classList.add('hidden');
+    }));
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', async () => {
+      await loadSavedState();
+      renderAll();
+      resizeCanvas();
+      drawWaveforms();
+    });
+  </script>
+</body>
+</html>
